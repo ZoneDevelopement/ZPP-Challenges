@@ -1,0 +1,518 @@
+# Challenges. Change, switch off or delete any of them, or add your own: no code needed.
+# Apply changes with /challenges reload. Running matches keep their old challenges.
+#
+# ENABLED            false hides the challenge
+# NAME, DESCRIPTION  MiniMessage
+# ICON               any item
+# CATEGORY           ARMOR, HEALTH, WEAPONS, ITEMS, MOVEMENT, GOALS or CUSTOM
+# PERMISSION         only players with it can use the challenge; leave out for everyone
+# LADDERS            only these ladders; leave out for all
+# EXCLUDED-LADDERS   not on these ladders
+# CONFLICTS          challenges that cannot be on together with this one
+# REWARDS            extra rewards from rewards.yml that only this challenge gives
+# BONUS              in percent
+# ELO-MULTIPLIER     fixed elo multiplier such as 1.1, instead of the share of the bonus
+# LEVELS             several levels, each with its own LABEL, BONUS, ELO-MULTIPLIER, EFFECTS and GOALS
+#
+# EFFECTS make the fight harder. A challenge only pays when its effect mattered: No Helmet pays nothing with a kit
+# that has no helmet.
+#   REMOVE_ARMOR     SLOTS: [HEAD, CHEST, LEGS, FEET]
+#   DOWNGRADE_ARMOR  TIERS: 1        netherite > diamond > iron > chainmail > leather
+#   REMOVE_ENCHANTS  TARGET: ARMOR, WEAPONS or ALL
+#   DURABILITY       PERCENT: 25     armor durability at the start of a round
+#   MAX_HEALTH       PERCENT: 50
+#   DAMAGE_TAKEN     PERCENT: 125
+#   DAMAGE_DEALT     PERCENT: 85
+#   NO_CRITS, NO_FOOD_REGEN, NO_ABSORPTION, HALVE_ITEMS, SHUFFLE_HOTBAR
+#   FOOD_LEVEL       MAX: 6          6 or less stops sprinting
+#   BLOCK_ITEM       ITEMS: [...]    SWORDS, AXES, SPEARS, BOWS, GOLDEN_APPLES, POTIONS or any material
+#   ATTRIBUTE        ATTRIBUTE: attack_speed with PERCENT: 80, or ADD: -0.5
+#   KNOCKBACK_TAKEN  PERCENT: 150
+#   POTION_EFFECT    EFFECT: slowness, LEVEL: 1
+#
+# GOALS have to be reached by winning. A missed goal only loses its own bonus.
+#   WIN_WITHIN       SECONDS: 90     fight time of all rounds together
+#   NO_ROUND_LOST                    matches of 2 or more rounds only
+#   HEALTH_LEFT      PERCENT: 50
+#   MAX_HITS_TAKEN   HITS: 15
+
+CHALLENGES:
+  # Armor
+  no_helmet:
+    ENABLED: true
+    NAME: "No Helmet"
+    ICON: IRON_HELMET
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Fight without a helmet."
+    BONUS: 15
+    EFFECTS:
+      - { TYPE: REMOVE_ARMOR, SLOTS: [HEAD] }
+
+  no_chestplate:
+    ENABLED: true
+    NAME: "No Chestplate"
+    ICON: IRON_CHESTPLATE
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Fight without a chestplate."
+    BONUS: 35
+    EFFECTS:
+      - { TYPE: REMOVE_ARMOR, SLOTS: [CHEST] }
+
+  no_leggings:
+    ENABLED: true
+    NAME: "No Leggings"
+    ICON: IRON_LEGGINGS
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Fight without leggings."
+    BONUS: 30
+    EFFECTS:
+      - { TYPE: REMOVE_ARMOR, SLOTS: [LEGS] }
+
+  no_boots:
+    ENABLED: true
+    NAME: "No Boots"
+    ICON: IRON_BOOTS
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Fight without boots."
+    BONUS: 15
+    EFFECTS:
+      - { TYPE: REMOVE_ARMOR, SLOTS: [FEET] }
+
+  naked:
+    ENABLED: true
+    NAME: "Naked"
+    ICON: ARMOR_STAND
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Fight without any armor."
+    CONFLICTS: [no_helmet, no_chestplate, no_leggings, no_boots, downgraded_armor, unenchanted, rusty_armor]
+    BONUS: 100
+    EFFECTS:
+      - { TYPE: REMOVE_ARMOR, SLOTS: [HEAD, CHEST, LEGS, FEET] }
+
+  downgraded_armor:
+    ENABLED: true
+    NAME: "Downgraded Armor"
+    ICON: CHAINMAIL_CHESTPLATE
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Your armor is made of a weaker material."
+    LEVELS:
+      1:
+        LABEL: "1 tier lower"
+        BONUS: 30
+        EFFECTS:
+          - { TYPE: DOWNGRADE_ARMOR, TIERS: 1 }
+      2:
+        LABEL: "2 tiers lower"
+        BONUS: 60
+        EFFECTS:
+          - { TYPE: DOWNGRADE_ARMOR, TIERS: 2 }
+
+  unenchanted:
+    ENABLED: true
+    NAME: "Unenchanted"
+    ICON: GRINDSTONE
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Your armor loses its enchantments."
+    BONUS: 30
+    EFFECTS:
+      - { TYPE: REMOVE_ENCHANTS, TARGET: ARMOR }
+
+  rusty_armor:
+    ENABLED: true
+    NAME: "Rusty Armor"
+    ICON: RAW_IRON
+    CATEGORY: ARMOR
+    DESCRIPTION:
+      - "Your armor starts with 25% durability."
+    BONUS: 25
+    EFFECTS:
+      - { TYPE: DURABILITY, PERCENT: 25 }
+
+  # Health
+  unhealthy:
+    ENABLED: true
+    NAME: "Unhealthy"
+    ICON: REDSTONE
+    CATEGORY: HEALTH
+    DESCRIPTION:
+      - "Fight with fewer hearts."
+    EXCLUDED-LADDERS: [Sumo, Boxing, TntSumo]
+    LEVELS:
+      1:
+        LABEL: "80% hearts"
+        BONUS: 20
+        EFFECTS:
+          - { TYPE: MAX_HEALTH, PERCENT: 80 }
+      2:
+        LABEL: "50% hearts"
+        BONUS: 75
+        EFFECTS:
+          - { TYPE: MAX_HEALTH, PERCENT: 50 }
+      3:
+        LABEL: "30% hearts"
+        BONUS: 120
+        EFFECTS:
+          - { TYPE: MAX_HEALTH, PERCENT: 30 }
+
+  glass_body:
+    ENABLED: true
+    NAME: "Glass Body"
+    ICON: GLASS
+    CATEGORY: HEALTH
+    DESCRIPTION:
+      - "You take more damage."
+    EXCLUDED-LADDERS: [Sumo, Boxing, TntSumo]
+    LEVELS:
+      1:
+        LABEL: "+25% damage"
+        BONUS: 30
+        EFFECTS:
+          - { TYPE: DAMAGE_TAKEN, PERCENT: 125 }
+      2:
+        LABEL: "+50% damage"
+        BONUS: 60
+        EFFECTS:
+          - { TYPE: DAMAGE_TAKEN, PERCENT: 150 }
+
+  no_regeneration:
+    ENABLED: true
+    NAME: "No Regeneration"
+    ICON: ROTTEN_FLESH
+    CATEGORY: HEALTH
+    DESCRIPTION:
+      - "Food does not heal you."
+    EXCLUDED-LADDERS: [Sumo, Boxing, TntSumo]
+    BONUS: 40
+    EFFECTS:
+      - { TYPE: NO_FOOD_REGEN }
+
+  no_absorption:
+    ENABLED: true
+    NAME: "No Absorption"
+    ICON: GOLD_NUGGET
+    CATEGORY: HEALTH
+    DESCRIPTION:
+      - "You get no golden hearts."
+    BONUS: 25
+    EFFECTS:
+      - { TYPE: NO_ABSORPTION }
+
+  hungry:
+    ENABLED: true
+    NAME: "Hungry"
+    ICON: BREAD
+    CATEGORY: HEALTH
+    DESCRIPTION:
+      - "Your food bar stays at 3 drumsticks."
+      - "You cannot sprint or heal from food."
+    CONFLICTS: [no_regeneration]
+    BONUS: 60
+    EFFECTS:
+      - { TYPE: FOOD_LEVEL, MAX: 6 }
+
+  # Weapons
+  swordless:
+    ENABLED: true
+    NAME: "Swordless"
+    ICON: WOODEN_SWORD
+    CATEGORY: WEAPONS
+    DESCRIPTION:
+      - "Swords deal no damage."
+    BONUS: 40
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [SWORDS] }
+
+  axeless:
+    ENABLED: true
+    NAME: "Axeless"
+    ICON: WOODEN_AXE
+    CATEGORY: WEAPONS
+    DESCRIPTION:
+      - "Axes deal no damage."
+    BONUS: 20
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [AXES] }
+
+  blunt:
+    ENABLED: true
+    NAME: "Blunt"
+    ICON: STICK
+    CATEGORY: WEAPONS
+    DESCRIPTION:
+      - "You deal less damage."
+    EXCLUDED-LADDERS: [Sumo, Boxing, TntSumo]
+    LEVELS:
+      1:
+        LABEL: "-15% damage"
+        BONUS: 25
+        EFFECTS:
+          - { TYPE: DAMAGE_DEALT, PERCENT: 85 }
+      2:
+        LABEL: "-30% damage"
+        BONUS: 50
+        EFFECTS:
+          - { TYPE: DAMAGE_DEALT, PERCENT: 70 }
+
+  no_crits:
+    ENABLED: true
+    NAME: "No Crits"
+    ICON: FEATHER
+    CATEGORY: WEAPONS
+    DESCRIPTION:
+      - "Critical hits deal normal damage."
+    EXCLUDED-LADDERS: [Sumo, Boxing, TntSumo]
+    BONUS: 25
+    EFFECTS:
+      - { TYPE: NO_CRITS }
+
+  slow_hands:
+    ENABLED: true
+    NAME: "Slow Hands"
+    ICON: CLOCK
+    CATEGORY: WEAPONS
+    DESCRIPTION:
+      - "Your attacks recharge slower."
+    EXCLUDED-LADDERS: [Sumo, Boxing, TntSumo]
+    BONUS: 30
+    EFFECTS:
+      - { TYPE: ATTRIBUTE, ATTRIBUTE: attack_speed, PERCENT: 80 }
+
+  short_arms:
+    ENABLED: true
+    NAME: "Short Arms"
+    ICON: RABBIT_FOOT
+    CATEGORY: WEAPONS
+    DESCRIPTION:
+      - "Your reach is 0.5 blocks shorter."
+    BONUS: 45
+    EFFECTS:
+      - { TYPE: ATTRIBUTE, ATTRIBUTE: entity_interaction_range, ADD: -0.5 }
+
+  # Items
+  hardcore:
+    ENABLED: true
+    NAME: "Hardcore"
+    ICON: TOTEM_OF_UNDYING
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "Totems do not save you."
+    BONUS: 50
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [TOTEM_OF_UNDYING] }
+
+  no_golden_apples:
+    ENABLED: true
+    NAME: "No Golden Apples"
+    ICON: GOLDEN_APPLE
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "You cannot eat golden apples."
+    BONUS: 35
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [GOLDEN_APPLES] }
+
+  no_potions:
+    ENABLED: true
+    NAME: "No Potions"
+    ICON: POTION
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "You cannot drink or throw potions."
+    BONUS: 40
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [POTIONS] }
+
+  no_pearls:
+    ENABLED: true
+    NAME: "No Pearls"
+    ICON: ENDER_PEARL
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "You cannot throw ender pearls."
+    BONUS: 25
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [ENDER_PEARL] }
+
+  no_shield:
+    ENABLED: true
+    NAME: "No Shield"
+    ICON: SHIELD
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "You cannot block with a shield."
+    BONUS: 20
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [SHIELD] }
+
+  no_bow:
+    ENABLED: true
+    NAME: "No Bow"
+    ICON: BOW
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "You cannot use bows or crossbows."
+    BONUS: 20
+    EFFECTS:
+      - { TYPE: BLOCK_ITEM, ITEMS: [BOWS] }
+
+  half_supplies:
+    ENABLED: true
+    NAME: "Half Supplies"
+    ICON: CHEST_MINECART
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "Every stack of items is halved."
+    BONUS: 35
+    EFFECTS:
+      - { TYPE: HALVE_ITEMS }
+
+  messy_hotbar:
+    ENABLED: true
+    NAME: "Messy Hotbar"
+    ICON: HOPPER
+    CATEGORY: ITEMS
+    DESCRIPTION:
+      - "Your hotbar is shuffled every round."
+    BONUS: 15
+    EFFECTS:
+      - { TYPE: SHUFFLE_HOTBAR }
+
+  # Movement
+  heavy:
+    ENABLED: true
+    NAME: "Heavy"
+    ICON: ANVIL
+    CATEGORY: MOVEMENT
+    DESCRIPTION:
+      - "You move slower."
+    LEVELS:
+      1:
+        LABEL: "Slowness I"
+        BONUS: 40
+        EFFECTS:
+          - { TYPE: POTION_EFFECT, EFFECT: slowness, LEVEL: 1 }
+      2:
+        LABEL: "Slowness II"
+        BONUS: 80
+        EFFECTS:
+          - { TYPE: POTION_EFFECT, EFFECT: slowness, LEVEL: 2 }
+
+  grounded:
+    ENABLED: true
+    NAME: "Grounded"
+    ICON: IRON_BLOCK
+    CATEGORY: MOVEMENT
+    DESCRIPTION:
+      - "You cannot jump."
+    BONUS: 50
+    EFFECTS:
+      - { TYPE: ATTRIBUTE, ATTRIBUTE: jump_strength, PERCENT: 0 }
+
+  lightweight:
+    ENABLED: true
+    NAME: "Lightweight"
+    ICON: WIND_CHARGE
+    CATEGORY: MOVEMENT
+    DESCRIPTION:
+      - "You take 50% more knockback."
+    BONUS: 30
+    EFFECTS:
+      - { TYPE: KNOCKBACK_TAKEN, PERCENT: 150 }
+
+  spotlight:
+    ENABLED: true
+    NAME: "Spotlight"
+    ICON: GLOWSTONE
+    CATEGORY: MOVEMENT
+    DESCRIPTION:
+      - "You glow and are visible through walls."
+    BONUS: 10
+    EFFECTS:
+      - { TYPE: POTION_EFFECT, EFFECT: glowing, LEVEL: 1 }
+
+  darkness:
+    ENABLED: true
+    NAME: "Darkness"
+    ICON: SCULK
+    CATEGORY: MOVEMENT
+    DESCRIPTION:
+      - "Darkness follows you the whole match."
+    BONUS: 30
+    EFFECTS:
+      - { TYPE: POTION_EFFECT, EFFECT: darkness, LEVEL: 1 }
+
+  # Goals
+  speedrun:
+    ENABLED: true
+    NAME: "Speedrun"
+    ICON: GOLDEN_BOOTS
+    CATEGORY: GOALS
+    DESCRIPTION:
+      - "Win the match in time."
+    LEVELS:
+      1:
+        LABEL: "in 90 seconds"
+        BONUS: 20
+        GOALS:
+          - { TYPE: WIN_WITHIN, SECONDS: 90 }
+      2:
+        LABEL: "in 45 seconds"
+        BONUS: 50
+        GOALS:
+          - { TYPE: WIN_WITHIN, SECONDS: 45 }
+
+  flawless:
+    ENABLED: true
+    NAME: "Flawless"
+    ICON: DIAMOND
+    CATEGORY: GOALS
+    DESCRIPTION:
+      - "Win without losing a round."
+      - "Only for matches of 2 or more rounds."
+    BONUS: 25
+    GOALS:
+      - { TYPE: NO_ROUND_LOST }
+
+  healthy_finish:
+    ENABLED: true
+    NAME: "Healthy Finish"
+    ICON: GLISTERING_MELON_SLICE
+    CATEGORY: GOALS
+    DESCRIPTION:
+      - "Win with at least half of your health."
+    BONUS: 25
+    GOALS:
+      - { TYPE: HEALTH_LEFT, PERCENT: 50 }
+
+  untouchable:
+    ENABLED: true
+    NAME: "Untouchable"
+    ICON: SHULKER_SHELL
+    CATEGORY: GOALS
+    DESCRIPTION:
+      - "Win and take at most 15 hits."
+    BONUS: 40
+    GOALS:
+      - { TYPE: MAX_HITS_TAKEN, HITS: 15 }
+
+  # An example of your own challenge that mixes effects. Set ENABLED to true to try it.
+  tank_hunter:
+    ENABLED: false
+    NAME: "Tank Hunter"
+    ICON: NETHERITE_SCRAP
+    CATEGORY: CUSTOM
+    DESCRIPTION:
+      - "No helmet, no boots and 20% less damage."
+    CONFLICTS: [no_helmet, no_boots, naked, blunt]
+    REWARDS: [tank_hunter_prize]
+    BONUS: 90
+    EFFECTS:
+      - { TYPE: REMOVE_ARMOR, SLOTS: [HEAD, FEET] }
+      - { TYPE: DAMAGE_DEALT, PERCENT: 80 }
