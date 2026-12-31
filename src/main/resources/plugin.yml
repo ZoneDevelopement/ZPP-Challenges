@@ -1,0 +1,19 @@
+name: ZPPChallenges
+version: '${version}'
+main: dev.nandi0813.zppchallenges.ZPPChallenges
+authors: [ Nandi0813 ]
+description: Challenges addon for ZonePractice Pro
+depend: [ ZonePracticePro ]
+softdepend: [ PlaceholderAPI ]
+api-version: '1.21'
+commands:
+  challenges:
+    description: Open the challenges menu
+    aliases: [ challenge ]
+permissions:
+  zppchallenges.use:
+    description: Open the challenges menu
+    default: true
+  zppchallenges.admin:
+    description: Reload the config
+    default: op
