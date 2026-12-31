@@ -1,0 +1,321 @@
+# Every icon, slot, text (MiniMessage) and sound of the menus.
+# Slots count from 0 at the top left, 9 per row. SLOT: -1 hides a button.
+# Lines such as "%description%" become several lines.
+
+LOBBY-ITEM:
+  ENABLED: true
+  # 0-8. Must be free in inventories.yml of ZonePractice Pro.
+  SLOT: 2
+  MATERIAL: BLAZE_POWDER
+  NAME: "<gold>Challenges <gray>(Right-Click)"
+  LORE: []
+
+SOUNDS:
+  OPEN: { SOUND: block.chest.open, VOLUME: 0.5, PITCH: 1.4 }
+  PAGE: { SOUND: ui.button.click, VOLUME: 0.5, PITCH: 1.2 }
+  TURN-ON: { SOUND: block.note_block.pling, VOLUME: 0.8, PITCH: 2.0 }
+  TURN-OFF: { SOUND: block.note_block.pling, VOLUME: 0.8, PITCH: 0.8 }
+  LEVEL: { SOUND: block.note_block.hat, VOLUME: 0.8, PITCH: 1.5 }
+  DENIED: { SOUND: entity.villager.no, VOLUME: 0.8, PITCH: 1.0 }
+
+BORDER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  NAME: " "
+
+CLOSE:
+  SLOT: 49
+  MATERIAL: BARRIER
+  NAME: "<red>Close"
+
+BACK:
+  SLOT: 45
+  MATERIAL: ARROW
+  NAME: "<green>Go Back"
+  LORE:
+    - "<gray>To Challenges"
+
+BAR:
+  FILLED: "<green>"
+  EMPTY: "<dark_gray>"
+
+MAIN:
+  TITLE: "<dark_gray>Challenges"
+  PROFILE:
+    SLOT: 4
+    MATERIAL: PLAYER_HEAD
+    NAME: "<gold><bold>%player%"
+    LORE:
+      - "<dark_gray>Challenge Profile"
+      - ""
+      - "<gray>Active challenges: <green>%active%<dark_gray>/<green>%max%"
+      - "<gray>Total bonus: <green>+%bonus%%"
+      - "<gray>Challenge wins: <gold>%wins%"
+      - ""
+      - "<gray>Fight with a handicap and"
+      - "<gray>win for better rewards."
+  # Row of the category icons, 0 is the first row. They are centered.
+  CATEGORY-ROW: 2
+  ACTIVE-SLOTS: [38, 39, 40, 41, 42]
+  ACTIVE:
+    NAME: "<green>%challenge% %level%"
+    LORE:
+      - "<dark_gray>Active Challenge"
+      - ""
+      - "%description%"
+      - ""
+      - "<gray>Bonus: <green>+%bonus%%"
+      - ""
+      - "<yellow>Click to turn off!"
+  EMPTY:
+    MATERIAL: GRAY_STAINED_GLASS_PANE
+    NAME: "<gray>Free Place #%number%"
+    LORE:
+      - "<dark_gray>Pick a challenge from a category."
+  REWARDS:
+    SLOT: 47
+    MATERIAL: CHEST_MINECART
+    NAME: "<gold>Rewards"
+    LORE:
+      - "<gray>See what a win gives you"
+      - "<gray>with your active challenges."
+      - ""
+      - "<yellow>Click to view!"
+  CLEAR:
+    SLOT: 51
+    MATERIAL: LAVA_BUCKET
+    NAME: "<red>Turn Off All"
+    LORE:
+      - "<gray>Turn off every active challenge."
+      - ""
+      - "<yellow>Click to continue!"
+
+CATEGORY-STATUS:
+  - ""
+  - "<gray>Active: <green>%active%<dark_gray>/<green>%total%"
+  - "%bar%"
+  - ""
+  - "<yellow>Click to view!"
+
+CATEGORIES:
+  ARMOR:
+    TITLE: "Armor"
+    MATERIAL: DIAMOND_CHESTPLATE
+    NAME: "<red><bold>Armor Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>Fight with less protection."
+      - "%status%"
+  HEALTH:
+    TITLE: "Health"
+    MATERIAL: GOLDEN_APPLE
+    NAME: "<light_purple><bold>Health Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>Fewer hearts and less healing."
+      - "%status%"
+  WEAPONS:
+    TITLE: "Weapons"
+    MATERIAL: DIAMOND_SWORD
+    NAME: "<gold><bold>Weapons Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>Hit softer, slower or not at all."
+      - "%status%"
+  ITEMS:
+    TITLE: "Items"
+    MATERIAL: CHEST
+    NAME: "<yellow><bold>Items Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>Leave your best items unused."
+      - "%status%"
+  MOVEMENT:
+    TITLE: "Movement"
+    MATERIAL: FEATHER
+    NAME: "<aqua><bold>Movement Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>Slower, heavier or in the dark."
+      - "%status%"
+  GOALS:
+    TITLE: "Goals"
+    MATERIAL: TARGET
+    NAME: "<green><bold>Goals Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>No handicap. Win in a special way."
+      - "%status%"
+  CUSTOM:
+    TITLE: "Special"
+    MATERIAL: NETHER_STAR
+    NAME: "<dark_purple><bold>Special Challenges"
+    LORE:
+      - "<dark_gray>Category"
+      - ""
+      - "<gray>Only on this server."
+      - "%status%"
+
+CATEGORY:
+  TITLE: "<dark_gray>Challenges » %category%"
+  HEADER:
+    SLOT: 4
+  # Name color by state.
+  COLORS:
+    ACTIVE: "<green>"
+    INACTIVE: "<red>"
+    LOCKED: "<gray>"
+  CHALLENGE:
+    NAME: "%color%%challenge%"
+    LORE:
+      - "<dark_gray>%category% Challenge"
+      - ""
+      - "%description%"
+      - ""
+      - "%levels%"
+      - ""
+      - "%progress%"
+      - ""
+      - "%hints%"
+  SINGLE-LEVEL: "<gray>Bonus: <green>+%bonus%%"
+  LEVEL-HEADER:
+    - "<gray>Level:"
+  LEVEL: "<dark_gray> ▪ %level%: %label% (+%bonus%%)"
+  LEVEL-SELECTED: "<green> ▶ %level%: <white>%label% <green>(+%bonus%%)"
+  WINS: "<gray>Wins: <gold>%wins%"
+  MILESTONE:
+    - "<gray>Wins: <gold>%wins%<dark_gray>/<gold>%goal% %bar%"
+    - "<gray>Next milestone: <yellow>%xp% experience"
+  HINT-TURN-ON: "<yellow>Left-click to turn on!"
+  HINT-TURN-OFF: "<yellow>Left-click to turn off!"
+  HINT-LEVEL: "<yellow>Right-click to change level!"
+  HINT-DENIED: "<red>%reason%!"
+  # Below each challenge.
+  STATUS:
+    ACTIVE:
+      MATERIAL: LIME_DYE
+      NAME: "<green>On"
+      LORE:
+        - "<gray>Click to turn off."
+    INACTIVE:
+      MATERIAL: GRAY_DYE
+      NAME: "<red>Off"
+      LORE:
+        - "<gray>Click to turn on."
+    LOCKED:
+      MATERIAL: RED_DYE
+      NAME: "<gray>Locked"
+      LORE:
+        - "<red>%reason%"
+  PREVIOUS:
+    SLOT: 47
+    MATERIAL: ARROW
+    NAME: "<green>Previous Page"
+    LORE:
+      - "<gray>Page %page%/%pages%"
+  NEXT:
+    SLOT: 51
+    MATERIAL: ARROW
+    NAME: "<green>Next Page"
+    LORE:
+      - "<gray>Page %page%/%pages%"
+  TOTAL:
+    SLOT: 53
+    MATERIAL: EXPERIENCE_BOTTLE
+    NAME: "<gold>Total Bonus: <green>+%bonus%%"
+    LORE:
+      - "<gray>Active challenges: <green>%active%<dark_gray>/<green>%max%"
+      - "<gray>Highest bonus: <green>+%cap%%"
+
+REWARDS:
+  TITLE: "<dark_gray>Challenges » Rewards"
+  HEADER:
+    SLOT: 4
+    MATERIAL: CHEST_MINECART
+    NAME: "<gold><bold>Your Rewards"
+    LORE:
+      - "<gray>For a win with your"
+      - "<green>%active% <gray>active challenges (<green>+%bonus%%<gray>)."
+      - ""
+      - "<dark_gray>A challenge only counts when it"
+      - "<dark_gray>changes your kit or its goal is reached."
+  READY: "<green>✔ You get this for your next win"
+  NOT-READY: "<red>✘ Your bonus is too low"
+  EXTRA-RANKED: "<gray>Ranked: <light_purple>+%amount%"
+  EXTRA-UNRANKED: "<gray>Unranked: <light_purple>+%amount%"
+  CONDITIONS:
+    MIN-BONUS: "<gray>Needs a bonus of <green>+%bonus%%"
+    CHANCE: "<gray>Chance: <green>%chance%%"
+    RANKED: "<gray>Only in ranked matches"
+    UNRANKED: "<gray>Only in unranked matches"
+    TODAY: "<gray>Today: <green>%today%<dark_gray>/<green>%max%"
+  TYPES:
+    XP:
+      MATERIAL: EXPERIENCE_BOTTLE
+      NAME: "<yellow>%name%"
+      LORE:
+        - "<gray>A 60 second win gives <yellow>+%xp%"
+        - "<gray>extra experience."
+        - "%conditions%"
+        - ""
+        - "%state%"
+    ELO_MULTIPLIER:
+      MATERIAL: DIAMOND
+      NAME: "<aqua>%name%"
+      LORE:
+        - "<gray>Ranked wins give <aqua>%multiplier%x <gray>Elo."
+        - "%conditions%"
+        - ""
+        - "%state%"
+    EXTRA_MATCHES:
+      MATERIAL: IRON_SWORD
+      NAME: "<light_purple>%name%"
+      LORE:
+        - "<gray>More matches today."
+        - "%matches%"
+        - "%conditions%"
+        - ""
+        - "%state%"
+    BROADCAST:
+      MATERIAL: BELL
+      NAME: "<gold>%name%"
+      LORE:
+        - "<gray>The whole server hears about it."
+        - "%conditions%"
+        - ""
+        - "%state%"
+    COMMAND:
+      MATERIAL: TRIPWIRE_HOOK
+      NAME: "<gold>%name%"
+      LORE:
+        - "<gray>A special prize."
+        - "%conditions%"
+        - ""
+        - "%state%"
+  MILESTONES:
+    SLOT: 40
+    MATERIAL: GOLD_BLOCK
+    NAME: "<gold>Milestones"
+    LORE:
+      - "<gray>Win often with the same challenge:"
+      - ""
+      - "%milestones%"
+  MILESTONE: "<dark_gray> ▪ <gold>%wins% wins<dark_gray>: <yellow>%xp% experience"
+
+CONFIRM:
+  TITLE: "<dark_gray>Turn off all challenges?"
+  ACCEPT:
+    SLOT: 11
+    MATERIAL: LIME_CONCRETE
+    NAME: "<green>Turn Off All"
+    LORE:
+      - "<gray>Your wins stay."
+  CANCEL:
+    SLOT: 15
+    MATERIAL: RED_CONCRETE
+    NAME: "<red>Cancel"
