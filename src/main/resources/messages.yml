@@ -1,0 +1,44 @@
+# MiniMessage
+PREFIX: "<gold><bold>CHALLENGES</bold> <dark_gray>» "
+LOADING: "<red>Your data is still loading. Try again in a moment."
+NO-PERMISSION: "<red>You don't have permission to do this."
+PLAYERS-ONLY: "<red>Only players can open the menu. Use /challenges reload to reload."
+RELOADED: "<green>Reloaded. %count% challenges are active on the server."
+RELOAD-FAILED: "<red>A config file has a mistake, so the old settings stay. See the console."
+
+DENIED:
+  IN-MATCH: "Locked during a match"
+  PERMISSION: "You have not unlocked this"
+  CONFLICT: "Conflicts with %other%"
+  MAX-ACTIVE: "%max%/%max% challenges are active"
+
+MATCH:
+  STARTED: "<gray>Active: <white>%challenges% <green>(+%bonus%%)"
+  TITLE: "<gold><bold>CHALLENGES ACTIVE"
+  SUBTITLE: "<green>+%bonus%% <gray>bonus if you win"
+  OPPONENT: "<yellow>%player% <gray>fights with challenges: <white>%challenges%"
+  OPPONENT-LIMIT: "<gray>Challenges are off: you reached today's limit of %max% rewarded wins against <yellow>%opponent%<gray>."
+  SAME-IP: "<gray>Challenges are off: you and your opponent have the same IP address."
+  TOO-SHORT: "<gray>No challenge rewards: the match was shorter than %seconds% seconds."
+  ITEM-BLOCKED: "<red>Blocked by your challenge!"
+
+# %challenges% and %rewards% become one line each.
+SUMMARY:
+  LINES:
+    - "<gold><strikethrough>                                                  "
+    - "<gold><bold>  CHALLENGES WON <green>+%bonus%%"
+    - ""
+    - "%challenges%"
+    - ""
+    - "%rewards%"
+    - "<gold><strikethrough>                                                  "
+  PAID: "  <green>✔ <white>%challenge% <green>+%bonus%%"
+  GOAL-MISSED: "  <red>✘ <gray>%challenge% <dark_gray>(goal missed)"
+  NO-EFFECT: "  <red>✘ <gray>%challenge% <dark_gray>(no effect with this kit)"
+  NO-REWARD: "  <gray>No rewards this time."
+  XP: "  <yellow>+%amount% <gray>extra experience"
+  ELO: "  <aqua>+%amount% <gray>extra Elo"
+  EXTRA-RANKED: "  <light_purple>+%amount% <gray>ranked match today"
+  EXTRA-UNRANKED: "  <light_purple>+%amount% <gray>unranked match today"
+  COMMAND: "  <gold>%name%"
+  MILESTONE: "  <gold>★ <white>%challenge%<gold>: %wins% wins! <yellow>+%xp% <gray>experience"

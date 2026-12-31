@@ -1,0 +1,28 @@
+# How many challenges a player can switch on at once.
+MAX-ACTIVE: 5
+# The highest total bonus in percent. 200 means 3x.
+MAX-BONUS: 200
+
+# Matches in which challenges are active and give rewards.
+MATCHES:
+  RANKED-QUEUE: true
+  UNRANKED-QUEUE: true
+  # Careful: friends can let each other win to farm rewards.
+  DUEL-REQUESTS: false
+  PARTY: false
+  BOTS: false
+
+ANTI-FARM:
+  # A win gives nothing when the match had less fight time than this.
+  MIN-SECONDS: 20
+  # Rewarded wins per day against the same opponent. After that, challenges stay off in matches with them.
+  # 0 = no limit.
+  DAILY-WINS-PER-OPPONENT: 3
+  # Challenges stay off when both players have the same IP address, against second accounts.
+  # Set to false when your proxy does not forward player IPs, because then everyone has the same one.
+  BLOCK-SAME-IP: true
+
+# Tell the opponent in chat which challenges are active.
+SHOW-TO-OPPONENT: true
+# Show a title when a match with challenges starts.
+START-TITLE: true
