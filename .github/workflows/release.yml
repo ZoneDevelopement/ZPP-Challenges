@@ -1,0 +1,123 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: 'Release channel'
+        required: true
+        default: 'release'
+        type: choice
+        options:
+          - release
+          - beta
+          - alpha
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Resolve version and channel
+        id: meta
+        run: |
+          GRADLE_VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' build.gradle.kts)
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+          else
+            VERSION="$GRADLE_VERSION"
+            TAG="v$VERSION"
+          fi
+
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            VERSION_TYPE="${{ inputs.version_type }}"
+          elif [[ "$VERSION" == *alpha* ]]; then
+            VERSION_TYPE="alpha"
+          elif [[ "$VERSION" == *beta* || "$VERSION" == *rc* ]]; then
+            VERSION_TYPE="beta"
+          else
+            VERSION_TYPE="release"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            CLIFF_ARGS="--latest --strip header"
+          else
+            CLIFF_ARGS="--unreleased --tag $TAG --strip header"
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_type=$VERSION_TYPE" >> "$GITHUB_OUTPUT"
+          echo "cliff_args=$CLIFF_ARGS" >> "$GITHUB_OUTPUT"
+          echo "Releasing ZPP-Challenges $VERSION (tag $TAG, channel $VERSION_TYPE)"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        run: ./gradlew build -PlocalApi=false
+
+      - name: Generate release notes
+        id: cliff
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: ${{ steps.meta.outputs.cliff_args }}
+        env:
+          OUTPUT: CHANGES.md
+
+      - name: Prepare changelog
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if [ -s CHANGES.md ]; then
+            cp CHANGES.md RELEASE_NOTES.md
+          else
+            echo "ZPP-Challenges $VERSION" > RELEASE_NOTES.md
+          fi
+
+          printf '\nRequires ZonePractice Pro with API level 13, which is newer than 8.2.0.\n' >> RELEASE_NOTES.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          VERSION_TYPE: ${{ steps.meta.outputs.version_type }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "GitHub release $TAG already exists, skipping creation."
+          else
+            EXTRA_ARGS=""
+            if [[ "$VERSION_TYPE" != "release" ]]; then
+              EXTRA_ARGS="--prerelease"
+            fi
+            gh release create "$TAG" "build/libs/ZPP-Challenges-$VERSION.jar" \
+              --target "$GITHUB_SHA" \
+              --title "ZPP-Challenges $VERSION" \
+              --notes-file RELEASE_NOTES.md \
+              $EXTRA_ARGS
+          fi
