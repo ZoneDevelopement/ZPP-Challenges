@@ -1,0 +1,91 @@
+# Rewards for winning with challenges. Switch each one on or off, change it, or add your own.
+# Apply changes with /challenges reload.
+#
+# TYPE
+#   XP              extra ZonePractice Pro experience, counts for divisions
+#   ELO_MULTIPLIER  multiplies the elo the winner of a ranked match gains; the loser loses the normal amount
+#   EXTRA_MATCHES   more ranked or unranked matches today, for groups with a daily limit
+#   BROADCAST       a chat message to everyone
+#   COMMAND         console commands
+#
+# Conditions, for every type:
+#   MIN-BONUS: 100         only with a total bonus of at least +100%
+#   CHANCE: 25             percent
+#   MATCHES: RANKED        ANY, RANKED or UNRANKED
+#   LADDERS: [Sword]       only on these ladders
+#   PERMISSION: "some.permission"
+#   DAILY-MAX: 3           times per player and day (not for ELO_MULTIPLIER)
+#   ONLY-WHEN-LISTED: true only for challenges that name this reward under REWARDS in challenges.yml
+#
+# Placeholders for MESSAGE and COMMANDS: %player%, %opponent%, %bonus%, %amount%, %ladder%, %challenges%
+# %amount% is AMOUNT. With SCALE: true it grows with the bonus: AMOUNT 10 is 20 at +100%. MAX limits it.
+
+REWARDS:
+  xp:
+    ENABLED: true
+    TYPE: XP
+    NAME: "Experience"
+    # A match gives 1 experience per second. 100 adds the full bonus: +50% on a 60 second match is 30 extra.
+    MATCH-XP-PERCENT: 100
+    # Fixed extra experience on top.
+    AMOUNT: 0
+    SCALE: true
+    MAX: 1000
+
+  elo:
+    ENABLED: true
+    TYPE: ELO_MULTIPLIER
+    NAME: "Elo Multiplier"
+    # What +100% bonus adds: 0.10 is 1.1x, so +50% is 1.05x.
+    PER-100-BONUS: 0.10
+    # The highest multiplier. This creates extra elo, so keep it small.
+    MAX: 1.2
+
+  extra_matches:
+    ENABLED: true
+    TYPE: EXTRA_MATCHES
+    NAME: "Extra Matches"
+    RANKED: 1
+    UNRANKED: 0
+    MIN-BONUS: 100
+    DAILY-MAX: 3
+
+  broadcast:
+    ENABLED: true
+    TYPE: BROADCAST
+    NAME: "Broadcast"
+    MIN-BONUS: 150
+    MESSAGE: "<gold><bold>CHALLENGE!</bold> <yellow>%player% <gray>won on %ladder% with a <green>+%bonus%% <gray>bonus: <white>%challenges%"
+
+  crate:
+    ENABLED: false
+    TYPE: COMMAND
+    NAME: "Challenge Crate"
+    MIN-BONUS: 100
+    CHANCE: 25
+    AMOUNT: 1
+    COMMANDS:
+      - "crate key give %player% challenge %amount%"
+
+  tank_hunter_prize:
+    ENABLED: false
+    TYPE: COMMAND
+    NAME: "Tank Hunter Badge"
+    ONLY-WHEN-LISTED: true
+    COMMANDS:
+      - "badges give %player% tank_hunter"
+
+# Given once for a number of rewarded wins with one challenge.
+# COMMANDS can use %player%, %challenge% (its id) and %wins%.
+MILESTONES:
+  ENABLED: true
+  WINS:
+    10:
+      XP: 250
+      COMMANDS: []
+    50:
+      XP: 1000
+      COMMANDS: []
+    100:
+      XP: 2500
+      COMMANDS: []
