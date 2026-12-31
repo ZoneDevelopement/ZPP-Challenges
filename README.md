@@ -6,7 +6,7 @@ harder the challenges, the bigger the bonus.
 
 ## Requirements
 
-- ZonePractice Pro with API level 13 or newer (API 2.16.0+)
+- ZonePractice Pro newer than 8.2.0 (API level 13, API 2.16.0+)
 - PlaceholderAPI (optional)
 
 ## Installation
