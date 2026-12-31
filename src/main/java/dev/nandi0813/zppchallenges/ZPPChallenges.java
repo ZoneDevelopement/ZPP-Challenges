@@ -10,6 +10,7 @@ import dev.nandi0813.zppchallenges.data.PlayerDataStore;
 import dev.nandi0813.zppchallenges.gui.GuiConfig;
 import dev.nandi0813.zppchallenges.gui.LobbyItem;
 import dev.nandi0813.zppchallenges.gui.MenuListener;
+import dev.nandi0813.zppchallenges.gui.QueueButton;
 import dev.nandi0813.zppchallenges.reward.Reward;
 import dev.nandi0813.zppchallenges.reward.RewardService;
 import dev.nandi0813.zppchallenges.session.SessionListener;
@@ -103,6 +104,7 @@ public final class ZPPChallenges extends JavaPlugin {
             getLogger().warning("A challenge lists the reward '" + unknown + "', but rewards.yml does not have it switched on");
 
         lobbyItem();
+        queueButton();
     }
 
     private void lobbyItem() {
@@ -114,6 +116,15 @@ public final class ZPPChallenges extends JavaPlugin {
         else registry.register(this, new LobbyItem(this, slot));
         for (Player player : getServer().getOnlinePlayers())
             if (ZonePracticeApi.getInstance().getPlayerState(player).isInLobby()) registry.refresh(player);
+    }
+
+    private void queueButton() {
+        var registry = ZonePracticeApi.getInstance().getQueueMenuRegistry();
+        registry.unregister(QueueButton.ID);
+        if (!guis.config().getBoolean("QUEUE-BUTTON.ENABLED")) return;
+        int slot = guis.slot("QUEUE-BUTTON");
+        if (slot < 0 || slot > 53) getLogger().warning("QUEUE-BUTTON.SLOT in guis.yml must be 0-53");
+        else registry.register(this, new QueueButton(this, slot));
     }
 
     public Settings settings() {

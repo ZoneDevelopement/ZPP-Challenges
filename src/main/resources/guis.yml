@@ -10,6 +10,22 @@ LOBBY-ITEM:
   NAME: "<gold>Challenges <gray>(Right-Click)"
   LORE: []
 
+# Button in the ranked and unranked queue menus of ZonePractice Pro. It only shows in a queue where challenges count
+# (MATCHES in config.yml).
+QUEUE-BUTTON:
+  ENABLED: true
+  # 0-53. Must be free in the queue menus.
+  SLOT: 51
+  MATERIAL: BLAZE_POWDER
+  NAME: "<gold><bold>Challenges"
+  LORE:
+    - "<dark_gray><st>------------------------"
+    - "<gray>Fight with a handicap and"
+    - "<gray>win for better rewards"
+    - ""
+    - "<yellow>Click to open"
+    - "<dark_gray><st>------------------------"
+
 SOUNDS:
   OPEN: { SOUND: block.chest.open, VOLUME: 0.5, PITCH: 1.4 }
   PAGE: { SOUND: ui.button.click, VOLUME: 0.5, PITCH: 1.2 }

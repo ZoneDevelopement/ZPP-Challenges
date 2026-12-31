@@ -16,11 +16,11 @@ harder the challenges, the bigger the bonus.
 3. Edit them and run `/challenges reload`.
 
 The lobby item uses hotbar slot 3 (`LOBBY-ITEM.SLOT: 2` in `guis.yml`). The slot must be free in `inventories.yml` of
-ZonePractice Pro.
+ZonePractice Pro. The button in the queue menus uses slot 51 (`QUEUE-BUTTON.SLOT`). `ENABLED: false` hides either one.
 
 ## How it works
 
-Players open the menu with `/challenges` or the lobby item and pick up to 5 challenges. Some have levels. The choice is
+Players open the menu with `/challenges`, the lobby item or the button in the ranked and unranked queue menus, and pick up to 5 challenges. Some have levels. The choice is
 saved and locks when a match starts. Only the player who picked a challenge is affected.
 
 - Bonuses add up, to at most +200%.
@@ -51,7 +51,7 @@ Switching on duel requests makes farming easier, because friends can pick each o
 | `config.yml` | Limits, which matches count, farming protection |
 | `challenges.yml` | Every challenge. Change, switch off, delete or add your own, without code |
 | `rewards.yml` | Rewards, their conditions, and milestones |
-| `guis.yml` | Icons, slots, texts and sounds of the menus and the lobby item |
+| `guis.yml` | Icons, slots, texts and sounds of the menus, the lobby item and the queue menu button |
 | `messages.yml` | Chat messages |
 
 The files explain every setting. A wrong entry in `challenges.yml` or `rewards.yml` is skipped and shown in the console.
