@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version_type:
-        description: 'Release channel'
+        description: 'Version type for Modrinth'
         required: true
         default: 'release'
         type: choice
@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 30
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
     steps:
       - uses: actions/checkout@v4
@@ -90,6 +91,7 @@ jobs:
           OUTPUT: CHANGES.md
 
       - name: Prepare changelog
+        id: notes
         env:
           VERSION: ${{ steps.meta.outputs.version }}
         run: |
@@ -100,6 +102,13 @@ jobs:
           fi
 
           printf '\nRequires ZonePractice Pro with API level 13, which is newer than 8.2.0.\n' >> RELEASE_NOTES.md
+
+          delim="EOF_$(openssl rand -hex 8)"
+          {
+            echo "body<<$delim"
+            cat RELEASE_NOTES.md
+            echo "$delim"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub release
         env:
@@ -121,3 +130,26 @@ jobs:
               --notes-file RELEASE_NOTES.md \
               $EXTRA_ARGS
           fi
+
+      - name: Publish to Modrinth
+        if: env.MODRINTH_TOKEN != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: cd0f8FtV
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          modrinth-featured: ${{ steps.meta.outputs.version_type == 'release' }}
+          files: build/libs/ZPP-Challenges-${{ steps.meta.outputs.version }}.jar
+          name: ZPP-Challenges ${{ steps.meta.outputs.version }}
+          version: ${{ steps.meta.outputs.version }}
+          version-type: ${{ steps.meta.outputs.version_type }}
+          changelog: ${{ steps.notes.outputs.body }}
+          loaders: |
+            paper
+            purpur
+          game-versions: '>=1.21.11 <=26.4'
+          game-version-filter: none
+          dependencies: |
+            ZonePracticePro(required){modrinth:WzNxcZw4}
+            PlaceholderAPI(optional){modrinth:placeholderapi}
+          retry-attempts: 3
+          retry-delay: 15000
