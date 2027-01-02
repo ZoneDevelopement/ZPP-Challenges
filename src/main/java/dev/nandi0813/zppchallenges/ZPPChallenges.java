@@ -18,6 +18,7 @@ import dev.nandi0813.zppchallenges.session.SessionManager;
 import java.io.IOException;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -26,6 +27,7 @@ public final class ZPPChallenges extends JavaPlugin {
 
     private static final int API_LEVEL = 13;
     private static final long TICK_PERIOD = 5;
+    private static final int BSTATS_ID = 36425;
 
     private Settings settings;
     private Messages messages;
@@ -33,6 +35,7 @@ public final class ZPPChallenges extends JavaPlugin {
     private ChallengeManager challenges;
     private PlayerDataStore store;
     private SessionManager sessions;
+    private Metrics metrics;
     private final Selection selection = new Selection(this);
     private final RewardService rewards = new RewardService(this);
 
@@ -61,10 +64,12 @@ public final class ZPPChallenges extends JavaPlugin {
         getCommand("challenges").setTabCompleter(command);
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) new ChallengesExpansion(this).register();
         for (Player player : getServer().getOnlinePlayers()) store.load(player);
+        metrics = new Metrics(this, BSTATS_ID);
     }
 
     @Override
     public void onDisable() {
+        if (metrics != null) metrics.shutdown();
         if (sessions != null) {
             sessions.dropAll();
             MenuListener.closeAll();

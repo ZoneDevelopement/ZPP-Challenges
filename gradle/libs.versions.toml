@@ -3,6 +3,8 @@ paper = "26.1.2.build.74-stable"
 junit = "5.14.3"
 zonepractice-api = "2.16.0"
 placeholderapi = "2.12.3"
+bstats = "3.2.1"
+shadow = "9.6.1"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
@@ -11,3 +13,7 @@ placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholder
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

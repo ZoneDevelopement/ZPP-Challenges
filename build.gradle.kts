@@ -1,5 +1,6 @@
 plugins {
     java
+    alias(libs.plugins.shadow)
 }
 
 group = "dev.nandi0813"
@@ -8,6 +9,7 @@ version = "0.1.0"
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 
 dependencies {
+    implementation(libs.bstats.bukkit)
     compileOnly(libs.paper.api)
     compileOnly(libs.zonepractice.api)
     compileOnly(libs.placeholderapi)
@@ -31,3 +33,12 @@ tasks.processResources {
 }
 
 tasks.test { useJUnitPlatform() }
+
+tasks.jar { enabled = false }
+
+tasks.shadowJar {
+    archiveClassifier = ""
+    relocate("org.bstats", "dev.nandi0813.zppchallenges.bstats")
+}
+
+tasks.assemble { dependsOn(tasks.shadowJar) }

@@ -44,6 +44,10 @@ Limits against farming, all in `config.yml`:
 
 Switching on duel requests makes farming easier, because friends can pick each other as opponent.
 
+## Statistics
+
+The plugin sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/ZPP-Challenges/36425). Server owners can turn this off for all plugins in `plugins/bStats/config.yml`.
+
 ## Files
 
 | File | Content |
